@@ -1,14 +1,14 @@
 // To parse this JSON data, do
 //
-//     final product = productFromJson(jsonString);
+//     final items = itemsFromJson(jsonString);
 
 import 'dart:convert';
 
-Product productFromJson(String str) => Product.fromJson(json.decode(str));
+Items itemsFromJson(String str) => Items.fromJson(json.decode(str));
 
-String productToJson(Product data) => json.encode(data.toJson());
+String itemsToJson(Items data) => json.encode(data.toJson());
 
-class Product {
+class Items {
   int id;
   String title;
   double price;
@@ -16,7 +16,7 @@ class Product {
   String category;
   String image;
 
-  Product({
+  Items({
     required this.id,
     required this.title,
     required this.price,
@@ -25,7 +25,7 @@ class Product {
     required this.image,
   });
 
-  factory Product.fromJson(Map<String, dynamic> json) => Product(
+  factory Items.fromJson(Map<String, dynamic> json) => Items(
     id: json["id"],
     title: json["title"],
     price: json["price"]?.toDouble(),
