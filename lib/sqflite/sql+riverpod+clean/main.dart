@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loaclstorages_db/sharedpref/userlogin/screens/loginpage.dart';
 
 void main() {
@@ -11,9 +12,11 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      home: LoginScreen(),
+    return ProviderScope(
+      child: MaterialApp(debugShowCheckedModeBanner: false,
+        title: 'Flutter Demo',
+        home: LoginScreen(),
+      ),
     );
   }
 }
